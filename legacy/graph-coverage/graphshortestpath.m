@@ -1,0 +1,26 @@
+function [distancesMatrix, paths] = graphshortestpath(DG, nodeNumber)
+    % This function calculates the shortest distances and paths from the 
+    % specified nodeNumber to all other nodes in the graph represented by
+    % the sparse matrix DG (adjacency matrix).
+
+    % Check if the input matrix is a digraph object
+    if ~issparse(DG)
+        error('Input DG must be a sparse adjacency matrix.');
+    end
+    
+    % Create a digraph from the sparse matrix
+    G = digraph(DG);
+    
+    % Get the distances from nodeNumber to all other nodes
+    distancesMatrix = distances(G, nodeNumber);
+    
+    % Initialize a cell array to store paths
+    paths = cell(1, length(DG));
+    
+    % Loop through each node to compute the path from nodeNumber to the node
+    for i = 1:length(DG)
+        [path, ~] = shortestpath(G, nodeNumber, i);
+        paths{i} = path;  % Store the path in the cell array
+    end
+end
+
